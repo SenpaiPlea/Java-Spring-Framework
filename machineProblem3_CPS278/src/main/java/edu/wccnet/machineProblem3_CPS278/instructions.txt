@@ -1,0 +1,42 @@
+(50 points) Mortgage Calculator:
+Create a form that allows you to enter in loan amount, down payment, interest rate, and
+number of years to pay off your mortgage. Your program should generate a table
+containing payment for each month. Each row should show the payment number, the
+interest paid during the month, the principal paid during the month, and the balance
+amount left. If the load is paid off, your table should properly stop.
+Equation for mortgage payments
+M = P[r(1+r)^n/((1+r)^n)-1)]
+• M = the total monthly mortgage payment
+• P = the principal loan amount
+• r = your monthly interest rate. Lenders provide you an annual rate so you’ll need to
+divide that figure by 12 (the number of months in a year) to get the monthly rate. If your
+interest rate is 5%, your monthly rate would be 0.004167 (0.05/12=0.004167).
+• n = number of payments over the loan’s lifetime. Multiply the number of years in your
+loan term by 12 (the number of months in a year) to get the number of total payments
+for your loan. For example, a 30-year fixed mortgage would have 360 payments
+(30x12=360).
+Amortization Calculation
+The formula to calculate the monthly principal due on an amortized loan is as
+follows:
+Principal Payment = TMP — ( OLB x ---- —---- —
+X------------ 12 Months
+where:
+TMP = Total monthly payment
+OLB = Outstanding loan balance
+
+
+(50 points) Modify your pizza ordering system from Machine Problem 1 and make it a
+web application. You can pick either the “easy version” or the “hard version”
+Easy Version:
+• only one pizza per order (instead of having an arraylist of pizza, Order class only
+contains one single instance of pizza)
+• your system only needs one input form to collect user info and pizza info
+together
+the input form should contain:
+• dropdown list for states (only 4 or 5 is enough)
+• dropdown list or radio button for the pizza size
+• checkbox for toppings
+• order confirmation page
+• validation: name, street, city, zip cannot be empty
+• validation help: to validate nested objects, use @valid.
+Please read 4 in https://www.baeldung.com/spring-valid-vs-validated

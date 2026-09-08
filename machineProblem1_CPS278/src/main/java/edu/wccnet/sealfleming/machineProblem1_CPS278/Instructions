@@ -1,0 +1,75 @@
+Machine Problem 1
+1. (30 points) After watching the “Spring Introduction” video, which feature spring offers
+do you think is the most exciting one? Why?
+
+
+
+
+2. (70 points) CPS161 Intro Java review:
+Use the OOP concepts learned in CPS161 to design a pizza ordering system.
+The system needs to:
+● Prompt the user to enter user information: name, address
+● Prompt the user to enter the number of pizza/s
+● Prompt the user to enter the info for each pizza:
+● Size
+● Number of toppings
+● Each topping
+● Display order confirmation
+*Hint: your system should have 4 classes: Customer, Address, Pizza, Order
+*Customer class should have attributes: name and address
+*Pizza class should have attributes: size, array of toppings, number of toppings
+*Order class should have attributes: customer, array of pizzas, number of pizzas
+
+Please see the sample input/output. User input is in red bold italic font:
+please enter your information
+please enter your name:
+Jing
+please enter your address:
+please enter the street:
+1234 Street
+please enter city:
+Ann Arbor
+please enter state:
+MI
+please enter zip code:
+48105
+how many pizzas do you want to order?
+2
+info for pizza-1
+please enter the size:
+L
+please enter the number of toppings
+3
+choices are:
+Mushroom
+Pineapple
+Zucchini
+Tomato
+Spinach
+Artichoke
+choose topping-1:
+Mushroom
+choose topping-2:
+Tomato
+choose topping-3:
+Spinach
+info for pizza-2
+please enter the size:
+S
+please enter the number of toppings
+1
+choices are:
+Mushroom
+Pineapple
+Zucchini
+Tomato
+Spinach
+Artichoke
+choose topping-1:
+Artichoke
+Order Confirmation:
+Customer [name=Jing, address=Address [street1=1234 Street, zip=48105, city=Ann Arbor,
+state=MI]]
+2 pizza/s:
+L Mushroom Tomato Spinach
+S Artichoke

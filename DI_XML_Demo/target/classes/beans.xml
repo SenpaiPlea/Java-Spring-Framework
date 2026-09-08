@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+	<bean id="WCC" class="edu.wccnet.DI_XML_Demo.College">
+		<constructor-arg name="collegeName" value="WCC"></constructor-arg>
+		<constructor-arg name="yearBuilt" value="1965"></constructor-arg>
+		<property name="zipCode" value="48105"></property>
+		<property name="enrollment" value="10000"></property>
+		<property name="collegeService" ref="communityCollegeService"></property>
+	</bean>
+	<bean id="communityCollegeService"
+		class="edu.wccnet.DI_XML_Demo.CommunityCollegeService">
+	</bean>
+	<bean id="universityService"
+		class="edu.wccnet.DI_XML_Demo.UniversityService">
+	</bean>
+	
+	<bean id="grants" class="edu.wccnet.DI_XML_Demo.Grants"></bean>
+	<bean id="scholarships"
+		class="edu.wccnet.DI_XML_Demo.Scholarships">
+	</bean>
+	<bean id="finAid" class="edu.wccnet.DI_XML_Demo.FinAid">
+		<constructor-arg name="college" ref="WCC"></constructor-arg>
+		<constructor-arg name="finAidService" ref="grants"></constructor-arg>
+	</bean>
+</beans>
