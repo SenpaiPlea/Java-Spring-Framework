@@ -1,7 +1,5 @@
 package movieCheckout.controller;
 
-import java.util.List;
-
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,86 +10,53 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import movieCheckout.entity.Checkout;
-import movieCheckout.entity.Customer;
 import movieCheckout.entity.Movie;
+import movieCheckout.service.CheckoutService;
+import movieCheckout.service.MovieService;
 
 @Controller
 @RequestMapping("/movies")
 public class MovieController {
-	
-	@Autowired
-	private MovieService movieService;
-	
-	@Autowired
-	private CustomerService customerService;
-	
 
-	
-	@GetMapping("/")
-	public String redirectToHome() {
-		return "redirect:/movies/homepage";
-	}
-	
+    @Autowired
+    private MovieService movieService;
 
-	
-	@GetMapping("/homepage")
-	public String showHome(Model model, HttpSession session) {
-		
-		Integer activeCustomerId = (Integer) session.getAttribute("activeCustomerId");
-		
-		if(activeCustomerId == null) {
-			//Setting the default customer to use
-			activeCustomerId = 1; 
-		}
-		
-		
-		model.addAttribute("customers", customer.getAllCustomers());
-		model.addAttribute("movies", movieService.getAllmovies());
-		model.addAttribute("activeCustomer", customerService.getCustomerById(activeCustomerId));
-		model.addAttribute("newMovie", new Movie());
-		
-		return "homepage";
-		
-	}
-	
-	
-	
-	@GetMapping("/all")
-	String showAllMovies(Model model) {
-		List<Movie> movies = movieService.getAllMovies();
-		model.addAttribute("movies", movies); //Send over to view
-		
-		return "movie-list"; //Forward to webpage
-	}
-	
-	@PostMapping("/search")
-	public String searchMovies(@RequestParam("keyword") String keyword, Model model) {
-		List<Movie> movies = movieService.searchMovies(keyword);
-		List<Customer> customers = customerService.getAllCustomers();
-		Customer activeCustomer = customerService.getCustomerById(activeCustomerId);
-		
-		model.addAttribute("customers", customers);
-		model.addAttribute("movies", movies);
-		model.addAttribute("activeCustomer", activeCustomer);
-		model.addAttribute("newMovie", new Movie());
-		
-		return "homepage";
-		
-	}
-	
+    @Autowired
+    private CheckoutService checkoutService;
 
-	
-	@PostMapping("/addMovie")
-	public String addMovie(@ModelAttribute("addMovie") Movie movie) {
-		movieService.saveMovie(movie);
-		return "redirect:/movies/homepage";
-	}
-	
+    @GetMapping({"", "/"})
+    public String redirectToHomepage() {
+        return "redirect:/movies/homepage";
+    }
 
-	
+    // Shows all movies, or only matching movies when a keyword is supplied
+    @GetMapping("/homepage")
+    public String showHomepage(@RequestParam(value = "keyword", required = false) String keyword,
+                               Model model, HttpSession session) {
 
-	
-	
+        int activeCustomerId = SessionUtil.getActiveCustomerId(session);
+
+        Movie newMovie = new Movie();
+        newMovie.setCopies(1);
+
+        model.addAttribute("movies", movieService.searchMovies(keyword));
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("openMovieIds", checkoutService.getOpenMovieIds(activeCustomerId));
+        model.addAttribute("newMovie", newMovie);
+
+        return "homepage";
+    }
+
+    @PostMapping("/addMovie")
+    public String addMovie(@ModelAttribute("newMovie") Movie movie, RedirectAttributes redirectAttributes) {
+        if (movieService.addMovie(movie)) {
+            redirectAttributes.addFlashAttribute("message", "\"" + movie.getTitle() + "\" was added.");
+        } else {
+            redirectAttributes.addFlashAttribute("error",
+                    "A movie needs a title and at least 1 copy.");
+        }
+        return "redirect:/movies/homepage";
+    }
 }

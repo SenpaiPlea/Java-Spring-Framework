@@ -9,69 +9,48 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import movieCheckout.service.CheckoutException;
+import movieCheckout.service.CheckoutService;
+
+//movieID sent to checkout controller, which updates to show messages to user
+//grabs the active session/customer and sends to CheckoutService
 @Controller
 @RequestMapping("/checkout")
 public class CheckoutController {
-	
-	@Autowired
-	private CheckoutService checkoutService;
-	@Autowired
-	private CustomerService customerService;
-	@Autowired
-	private MovieService movieService;
-	
-	
-	@PostMapping("/checkout")
-	public String checkoutMovie(
-		@RequestParam("idmovie") int idmovie, 
-		Model model, HttpSession session) {
-		
-	Integer activeCustomerId = (Integer) session.getAttribute("activeCustomerId");
-	if(activeCustomerId == null) activeCustomerId = 1;
-		
-	boolean success = checkoutService.checkoutMovie(activeCustomerId, idmovie);
-	
-	if(!success) {
-		model.addAttribute("error", "There was a problem checking out this movie. Please ensure there are available copies for rental");
-	}
-	
-	return "redirect:/movies/homepage";
-	
-}
-	
-	@PostMapping("/returnMovie")
-	public String returnMovie(
-		@RequestParam("idmovie") int idmovie, 
-		Model model, HttpSession session) {
-		
-	Integer activeCustomerId = (Integer) session.getAttribute("activeCustomerId");
-	if(activeCustomerId == null) activeCustomerId = 1;
-		
-	boolean success = checkoutService.returnMovie(activeCustomerId, idmovie);
-	
-	if(!success) {
-		model.addAttribute("error", "There was a problem returning this movie. Please contact support");
-	}
-	
-	return "redirect:/movies/homepage";
-	
-}
-	
-	@GetMapping("/checkoutHistory")
-	public String showCheckoutHistory(Model model, HttpSession session) {
-		
-		Integer activeCustomerId = (Integer) session.getAttribute("activeCustomerId");
-		if(activeCustomerId == null) activeCustomerId = 1;
-		
-		
-		model.addAttribute("checkouts", checkoutService.getCheckouthistory(activeCustomerId));
-		model.addAttribute("activeCustomer", customerService.getCustomerById(activeCustomerId));
-		model.addAttribute("customers", customerService.getAllCustomers());
-		
-		return "checkoutHistory";
-	
-}
-	
-	
+
+    @Autowired
+    private CheckoutService checkoutService;
+
+    @PostMapping("/checkout")
+    public String checkoutMovie(@RequestParam("idmovie") int idmovie,
+                                HttpSession session, RedirectAttributes redirectAttributes) {
+        try {
+            checkoutService.checkoutMovie(SessionUtil.getActiveCustomerId(session), idmovie);
+            redirectAttributes.addFlashAttribute("message", "Movie checked out successfully.");
+        } catch (CheckoutException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/movies/homepage";
+    }
+
+    @PostMapping("/return")
+    public String returnMovie(@RequestParam("idmovie") int idmovie,
+                              HttpSession session, RedirectAttributes redirectAttributes) {
+        try {
+            checkoutService.returnMovie(SessionUtil.getActiveCustomerId(session), idmovie);
+            redirectAttributes.addFlashAttribute("message", "Movie returned. Thank you!");
+        } catch (CheckoutException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/movies/homepage";
+    }
+
+    @GetMapping("/history")
+    public String showCheckoutHistory(Model model, HttpSession session) {
+        int activeCustomerId = SessionUtil.getActiveCustomerId(session);
+        model.addAttribute("checkouts", checkoutService.getCheckoutHistory(activeCustomerId));
+        return "checkoutHistory";
+    }
 }

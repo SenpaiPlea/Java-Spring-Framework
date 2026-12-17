@@ -1,34 +1,29 @@
 package movieCheckout.rest;
 
-import java.util.List;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import movieCheckout.entity.Checkout;
 import movieCheckout.entity.Movie;
+import movieCheckout.service.MovieService;
 
 @RestController
 @RequestMapping("/api")
 public class MovieRestController {
-	
 
-	
-	
-	//GET /api/movies
-	@GetMapping("/movies")
-	Movie getMovieByTitle(@RequestParam String title) {
-		return movieService.findByTitle(title); //Converts object to JSON data
-	}
-	
-	
-	//GET /api/checkout-history
-	@GetMapping("/checkout-history")
-	List<Checkout> getHistory(@RequestParam int idcustomer) {
-		return checkoutService.getHistoryByCustomer(idcustomer);
-	}
-	
-	
+    @Autowired
+    private MovieService movieService;
+
+    // GET /api/movies?title=Inception
+    @GetMapping("/movies")
+    public ResponseEntity<Movie> getMovieByTitle(@RequestParam("title") String title) {
+        Movie movie = movieService.findByTitle(title);
+        if (movie == null) {
+            return ResponseEntity.notFound().build();   // HTTP 404
+        }
+        return ResponseEntity.ok(movie);                // Movie is converted to JSON
+    }
 }

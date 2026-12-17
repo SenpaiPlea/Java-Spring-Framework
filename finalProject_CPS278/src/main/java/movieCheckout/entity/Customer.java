@@ -10,35 +10,39 @@ import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 @Entity
-@Table(name="customer")
+@Table(name = "customer")
 public class Customer {
-	
-	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	@Column(name="id")
-	private int id;
-	
-	@Column(name="fname")
-	private String fname;
-	
-	@Column(name="lname")
-	private String lname;
-	
-	@Column(name="email")
-	private String email;
-	
-	@OneToMany(mappedBy = "customer")
-	List<Checkout> checkoutHistory;
 
-	
-	public int getId() {
-		return id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idcustomer")
+    private int idcustomer;
+
+    @Column(name = "fname")
+    private String fname;
+
+    @Column(name = "lname")
+    private String lname;
+
+    @Column(name = "email")
+    private String email;
+
+    @JsonIgnore  // prevents infinite JSON loops in the REST API
+    @OneToMany(mappedBy = "customer")
+    private List<Checkout> checkoutHistory;
+    
+    
+
+    public int getIdcustomer() {
+		return idcustomer;
 	}
 
-	public void setId(int id) {
-		this.id = id;
+	public void setIdcustomer(int idcustomer) {
+		this.idcustomer = idcustomer;
 	}
 
 	public String getFname() {
@@ -72,33 +76,14 @@ public class Customer {
 	public void setCheckoutHistory(List<Checkout> checkoutHistory) {
 		this.checkoutHistory = checkoutHistory;
 	}
-	
-	
+
 	public Customer() {
-		
-	}
+    }
 
-	public Customer(String fname, String lname, String email) {
-		super();
-		this.fname = fname;
-		this.lname = lname;
-		this.email = email;
-	}
-	
-
-
-    // Helper method
-//    public void addOrder(Order order) {
-//        orders.add(order);
-//        order.setCustomer(this);
-//    }
-//
-//    public void removeOrder(Order order) {
-//        orders.remove(order);
-//        order.setCustomer(null);
-//    }
-	
-	
-	
-	
+    public Customer(String fname, String lname, String email) {
+        this.fname = fname;
+        this.lname = lname;
+        this.email = email;
+    }
+    // getters and setters
 }

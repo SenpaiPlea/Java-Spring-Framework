@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; color: #222; }
+.topbar { display: flex; align-items: center; gap: 24px; padding: 14px 32px; background: #1f2d3d; color: #fff; }
+.topbar h1 { margin: 0; font-size: 1.3rem; flex: 1; }
+.topbar nav a { color: #cfd8e3; text-decoration: none; margin-right: 16px; }
+.topbar nav a:hover { color: #fff; }
+.switcher { display: flex; align-items: center; gap: 8px; }
+.switcher select { padding: 6px; border-radius: 4px; }
+main { max-width: 960px; margin: 28px auto; padding: 0 20px; }
+.subtitle { color: #555; }
+.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.alert.success { background: #e3f6e8; color: #1c6b34; }
+.alert.error { background: #fde8e8; color: #9b1c1c; }
+.search-form { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+.search-form input { flex: 1; padding: 8px; border: 1px solid #c5ccd3; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e6e9ed; vertical-align: middle; }
+th { background: #eef1f4; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+td form { margin: 0; }
+.empty { text-align: center; color: #777; }
+button { background: #2563eb; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+.btn-return { background: #d97706; }
+.btn-return:hover { background: #b45309; }
+.unavailable { color: #9b1c1c; font-weight: 600; }
+.badge { background: #fff3cd; color: #7a5d00; padding: 3px 8px; border-radius: 10px; font-size: .85rem; }
+.add-form { background: #fff; padding: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); display: grid; gap: 8px; max-width: 480px; }
+.add-form input, .add-form textarea { padding: 8px; border: 1px solid #c5ccd3; border-radius: 4px; font: inherit; }
+.add-form button { justify-self: start; margin-top: 6px; }
